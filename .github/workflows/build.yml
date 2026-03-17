@@ -1,0 +1,27 @@
+name: Build Fingerprint Chromium Windows
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build
+        shell: cmd
+        run: python3 build.py --ci
+      - name: Package
+        shell: cmd
+        run: python3 package.py
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ungoogled-chromium-windows-x64
+          path: build/*.zip
+          retention-days: 7
